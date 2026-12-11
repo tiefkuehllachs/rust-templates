@@ -40,7 +40,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   local path the same way the wizard calls it.
 - [x] **7 - Wrap up.** `python tools/do.py check` for everything, README final, plan to `plans/done/`.
   Done when: the full check passes.
-- [ ] **8 - Publish.** `gh repo create tiefkuehllachs/rust-templates --public --source . --push`,
+- [x] **8 - Publish.** `gh repo create tiefkuehllachs/rust-templates --public --source . --push`,
   then generate from the GitHub URL once. Needs an explicit yes before running.
   Done when: `cargo generate tiefkuehllachs/rust-templates lib ...` works from GitHub.
 
@@ -61,3 +61,9 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
 1. `cargo generate tiefkuehllachs/rust-templates` (or the RustRover way from the README).
 2. Pick a template, give a name and a description, answer the option.
 3. `cargo run` in the new folder (`cargo xtask bundle <name> --release` for the plugin).
+
+## Report
+
+Done 2026-12-11: all 8 items. Full check: 6 variants pass (build, test, clippy, fmt, plugin bundle).
+Published as https://github.com/tiefkuehllachs/rust-templates (public); generating `lib` from
+GitHub and testing it works. Not checked: RustRover's wizard with the URL, Linux builds of egui-app.
