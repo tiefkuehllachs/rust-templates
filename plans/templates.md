@@ -16,7 +16,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
 - [x] **2 - lib template.** Library crate: `src/lib.rs` with one small documented example function
   and unit tests, one integration test in `tests/`, README from the description.
   Done when: `python tools/do.py check lib` passes.
-- [ ] **3 - cli template.** clap (derive) + anyhow; errors printed as one line with exit code 1.
+- [x] **3 - cli template.** clap (derive) + anyhow; errors printed as one line with exit code 1.
   Option `subcommands` (bool, default true): yes = `src/commands/` with one module per command (two
   example commands) and a `Command` enum in `main.rs`; no = one command with a couple of flags.
   Tests in the same files.
