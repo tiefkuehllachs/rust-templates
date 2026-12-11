@@ -38,7 +38,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   / one URL per template if the wizard can't choose).
   Done when: the README section describes a way that works, checked with `cargo generate` from the
   local path the same way the wizard calls it.
-- [ ] **7 - Wrap up.** `python tools/do.py check` for everything, README final, plan to `plans/done/`.
+- [x] **7 - Wrap up.** `python tools/do.py check` for everything, README final, plan to `plans/done/`.
   Done when: the full check passes.
 - [ ] **8 - Publish.** `gh repo create tiefkuehllachs/rust-templates --public --source . --push`,
   then generate from the GitHub URL once. Needs an explicit yes before running.
