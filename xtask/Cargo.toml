@@ -1,0 +1,24 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Its own workspace, so it never mixes with the templates.
+[workspace]
+
+[dependencies]
+toml = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"

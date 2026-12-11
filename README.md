@@ -47,8 +47,8 @@ The mirrors are updated from this repository; change templates here, not there.
 
 ## Working on the templates
 
-`python tools/do.py check` generates every template into a temp folder and runs build, clippy and
-fmt on each, then generates each mirror the way RustRover does and builds it. `python tools/do.py publish`
+`cargo xtask check` generates every template into a temp folder and runs build, clippy and
+fmt on each, then generates each mirror the way RustRover does and builds it. `cargo xtask publish`
 pushes this repository and updates the mirrors.
 
 ## License

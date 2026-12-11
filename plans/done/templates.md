@@ -11,34 +11,34 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
 ## Checklist
 
 - [x] **1 - Repo skeleton.** cargo-generate installed, git repo, root README, LICENSE (MIT),
-  root `cargo-generate.toml` with the sub-templates, `tools/do.py check`.
+  root `cargo-generate.toml` with the sub-templates, `cargo xtask check`.
   Done when: `cargo generate --version` works and `git ls-files` is clean of local-only files.
 - [x] **2 - lib template.** Library crate: `src/lib.rs` with one small documented example function
   and unit tests, one integration test in `tests/`, README from the description.
-  Done when: `python tools/do.py check lib` passes.
+  Done when: `cargo xtask check lib` passes.
 - [x] **3 - cli template.** clap (derive) + anyhow; errors printed as one line with exit code 1.
   Option `subcommands` (bool, default true): yes = `src/commands/` with one module per command (two
   example commands) and a `Command` enum in `main.rs`; no = one command with a couple of flags.
   Tests in the same files.
-  Done when: `python tools/do.py check cli` passes for both values.
+  Done when: `cargo xtask check cli` passes for both values.
 - [x] **4 - egui-app template.** eframe/egui (current release) in the shape of the conventions: an
   `App` struct implementing `eframe::App`, one module per screen with `fn ui(&mut self, ui)`, a top
   panel + central panel, a logic module without egui with tests; release builds without console.
   Option `settings` (bool, default true): yes = `settings.rs` (serde + toml, window size and theme in
   the OS config folder), no = none.
-  Done when: `python tools/do.py check egui-app` passes for both values. No window is ever started.
+  Done when: `cargo xtask check egui-app` passes for both values. No window is ever started.
 - [x] **5 - plugin template.** nih-plug pinned to a commit, a gain plugin with one parameter, VST3 +
   CLAP, an `xtask` workspace member for `cargo xtask bundle`, a minimal `nih_plug_egui` editor with
   one slider, real-time rules noted where they matter (no allocation, locking or printing in
   `process`).
-  Done when: `python tools/do.py check plugin` passes including the bundle, and the `.vst3` and
+  Done when: `cargo xtask check plugin` passes including the bundle, and the `.vst3` and
   `.clap` files exist.
 - [x] **6 - RustRover.** Find out how RustRover's cargo-generate project wizard handles a Git URL
   with sub-templates; write the working way into the README (sub-template prompt, or the template name as an argument
   / one URL per template if the wizard can't choose).
   Done when: the README section describes a way that works, checked with `cargo generate` from the
   local path the same way the wizard calls it.
-- [x] **7 - Wrap up.** `python tools/do.py check` for everything, README final, plan to `plans/done/`.
+- [x] **7 - Wrap up.** `cargo xtask check` for everything, README final, plan to `plans/done/`.
   Done when: the full check passes.
 - [x] **8 - Publish.** `gh repo create tiefkuehllachs/rust-templates --public --source . --push`,
   then generate from the GitHub URL once. Needs an explicit yes before running.
