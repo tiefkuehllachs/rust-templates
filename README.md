@@ -1,0 +1,34 @@
+# rust-templates
+
+[cargo-generate](https://github.com/cargo-generate/cargo-generate) templates for new Rust projects:
+
+| Template | What you get |
+|---|---|
+| `cli` | command line tool with clap and anyhow, optionally with subcommands |
+| `egui-app` | desktop app with eframe/egui, optionally with a settings file |
+| `plugin` | VST3/CLAP audio plugin with nih-plug and a small egui editor |
+| `lib` | library crate with doc comments and tests |
+
+Every project starts with a README, `rustfmt.toml`, `rust-toolchain.toml` (stable) and a set of
+clippy lints in `Cargo.toml`.
+
+## Use
+
+```
+cargo install cargo-generate
+cargo generate tiefkuehllachs/rust-templates
+```
+
+It asks which template, the project name, a one-line description and the template's options.
+To pick a template directly: `cargo generate tiefkuehllachs/rust-templates --subfolder cli`.
+
+Usage from RustRover: see the section below (filled in once checked).
+
+## Working on the templates
+
+`python tools/do.py check` generates every template with every option into a temp folder and runs
+build, test, clippy and fmt on each.
+
+## License
+
+MIT for this repository. Projects generated from it carry no license until you add one.

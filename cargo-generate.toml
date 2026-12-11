@@ -1,0 +1,2 @@
+[template]
+sub_templates = ["cli", "egui-app", "plugin", "lib"]
