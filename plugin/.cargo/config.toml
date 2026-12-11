@@ -1,0 +1,3 @@
+[alias]
+# The xtask runs in release mode so it shares compiled dependencies with release plugin builds.
+xtask = "run --package xtask --release --"

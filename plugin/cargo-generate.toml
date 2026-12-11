@@ -1,0 +1,11 @@
+[template]
+cargo_generate_version = ">=0.26"
+# The id script only runs during generation; it is not part of the new project.
+ignore = ["vst3-id.rhai"]
+
+[placeholders.description]
+type = "string"
+prompt = "One line: what is this project?"
+
+[hooks]
+pre = ["vst3-id.rhai"]

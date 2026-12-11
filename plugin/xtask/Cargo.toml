@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2024"
+authors = ["tiefkuehllachs"]
+description = "Builds and bundles the plugin: cargo xtask bundle {{project-name}} --release"
+publish = false
+
+[dependencies]
+nih_plug_xtask = { git = "https://github.com/robbert-vdh/nih-plug", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683" }
+
+[lints]
+workspace = true

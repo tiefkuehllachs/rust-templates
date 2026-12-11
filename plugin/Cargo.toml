@@ -1,0 +1,41 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+authors = ["tiefkuehllachs"]
+description = "{{description}}"
+
+[workspace]
+members = ["xtask"]
+
+[lib]
+# cdylib is the plugin the hosts load, lib lets `cargo test` link against it.
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+# Pinned to one commit: nih-plug has no releases on crates.io.
+# `assert_process_allocs` aborts debug builds that allocate inside `process`.
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683", features = ["assert_process_allocs"] }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683" }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+# Raised inside `nih_export_vst3!` by the vst3 bindings nih-plug uses, not by this code.
+semicolon_in_expressions_from_non_local_macros = "allow"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"

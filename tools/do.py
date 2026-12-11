@@ -22,9 +22,14 @@ VARIANTS = [
     ("plugin", {}),
 ]
 
-# Extra commands for a template after the common checks.
+# Extra commands for a template after the common checks (the package name keeps its hyphen).
 EXTRA = {
-    "plugin": [["cargo", "xtask", "bundle", "check_plugin", "--release"]],
+    "plugin": [["cargo", "xtask", "bundle", "check-plugin", "--release"]],
+}
+
+# Files a template must have produced in the target folder after its extra commands.
+OUTPUTS = {
+    "plugin": ["bundled/check-plugin.vst3", "bundled/check-plugin.clap"],
 }
 
 COMMON = [
@@ -41,7 +46,7 @@ def run(command, cwd):
 
 
 def generate(template, options, into):
-    name = "check-" + template.replace("-", "_")
+    name = "check-" + template
     command = ["cargo", "generate", "--path", ROOT, template, "--name", name,
                "--destination", into, "--silent", "--vcs", "none",
                "--define", "description=A check build of the " + template + " template."]
@@ -70,6 +75,13 @@ def check(arguments):
             project = generate(template, options, into)
             steps = COMMON + EXTRA.get(template, [])
             if project is None or not all(run(step, project) for step in steps):
+                failed.append(label)
+                continue
+            target = os.environ["CARGO_TARGET_DIR"]
+            missing = [o for o in OUTPUTS.get(template, []) if not os.path.exists(os.path.join(target, o))]
+            for output in missing:
+                print("  missing: " + output)
+            if missing:
                 failed.append(label)
         os.environ.pop("CARGO_TARGET_DIR", None)
     print("failed: " + ", ".join(failed) if failed else f"all {len(variants)} variants passed")

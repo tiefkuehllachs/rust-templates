@@ -27,7 +27,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   Option `settings` (bool, default true): yes = `settings.rs` (serde + toml, window size and theme in
   the OS config folder), no = none.
   Done when: `python tools/do.py check egui-app` passes for both values. No window is ever started.
-- [ ] **5 - plugin template.** nih-plug pinned to a commit, a gain plugin with one parameter, VST3 +
+- [x] **5 - plugin template.** nih-plug pinned to a commit, a gain plugin with one parameter, VST3 +
   CLAP, an `xtask` workspace member for `cargo xtask bundle`, a minimal `nih_plug_egui` editor with
   one slider, real-time rules noted where they matter (no allocation, locking or printing in
   `process`).
