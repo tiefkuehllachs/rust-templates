@@ -13,7 +13,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
 - [x] **1 - Repo skeleton.** cargo-generate installed, git repo, root README, LICENSE (MIT),
   root `cargo-generate.toml` with the sub-templates, `tools/do.py check`.
   Done when: `cargo generate --version` works and `git ls-files` is clean of local-only files.
-- [ ] **2 - lib template.** Library crate: `src/lib.rs` with one small documented example function
+- [x] **2 - lib template.** Library crate: `src/lib.rs` with one small documented example function
   and unit tests, one integration test in `tests/`, README from the description.
   Done when: `python tools/do.py check lib` passes.
 - [ ] **3 - cli template.** clap (derive) + anyhow; errors printed as one line with exit code 1.
