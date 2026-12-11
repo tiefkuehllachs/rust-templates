@@ -1,0 +1,11 @@
+[package]
+name = "{{project-name}}-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "The logic shared by the app and the command line tool, without UI."
+
+[dependencies]
+
+[lints]
+workspace = true

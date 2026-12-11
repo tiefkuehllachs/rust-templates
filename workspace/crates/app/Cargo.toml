@@ -1,0 +1,17 @@
+[package]
+name = "{{project-name}}-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "{{project-name}}"
+path = "src/main.rs"
+
+[dependencies]
+{{project-name}}-core.workspace = true
+eframe.workspace = true
+
+[lints]
+workspace = true

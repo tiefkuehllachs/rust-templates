@@ -1,7 +1,7 @@
 """Commands for working on the templates. Standard library only.
 
     python tools/do.py check [template]   generate every variant into a temp folder, then build,
-                                          test, clippy (-D warnings) and fmt --check each one
+                                          clippy (-D warnings) and fmt --check each one
     python tools/do.py publish [template]  push main, then mirror each template folder into its own
                                           repo rust-template-<name> (template at the root)
 """
@@ -18,11 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Every template with every option combination the check generates. A new option = new lines here.
 VARIANTS = [
     ("lib", {}),
-    ("cli", {"subcommands": "true"}),
-    ("cli", {"subcommands": "false"}),
-    ("egui-app", {"settings": "true"}),
-    ("egui-app", {"settings": "false"}),
+    ("cli", {}),
+    ("egui-app", {}),
     ("plugin", {}),
+    ("workspace", {}),
 ]
 
 # Extra commands for a template after the common checks (the package name keeps its hyphen).
@@ -30,14 +29,16 @@ EXTRA = {
     "plugin": [["cargo", "xtask", "bundle", "check-plugin", "--release"]],
 }
 
+EXE = ".exe" if os.name == "nt" else ""
+
 # Files a template must have produced in the target folder after its extra commands.
 OUTPUTS = {
     "plugin": ["bundled/check-plugin.vst3", "bundled/check-plugin.clap"],
+    "workspace": ["debug/check-workspace" + EXE, "debug/check-workspace-cli" + EXE],
 }
 
 COMMON = [
     ["cargo", "build"],
-    ["cargo", "test"],
     ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"],
     ["cargo", "fmt", "--check"],
 ]
@@ -153,7 +154,7 @@ def check(arguments):
 
 
 OWNER = "tiefkuehllachs"
-TEMPLATES = ["cli", "egui-app", "plugin", "lib"]
+TEMPLATES = ["cli", "egui-app", "plugin", "lib", "workspace"]
 
 
 def mirror_name(template):

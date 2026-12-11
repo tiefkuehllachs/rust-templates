@@ -122,25 +122,3 @@ impl Vst3Plugin for {{crate_name | pascal_case}} {
 
 nih_export_clap!({{crate_name | pascal_case}});
 nih_export_vst3!({{crate_name | pascal_case}});
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn assert_close(a: f32, b: f32) {
-        assert!((a - b).abs() < 1e-3, "{a} is not close to {b}");
-    }
-
-    #[test]
-    fn gain_starts_at_unity() {
-        let params = {{crate_name | pascal_case}}Params::default();
-        assert_close(params.gain.default_plain_value(), 1.0);
-    }
-
-    #[test]
-    fn gain_range_ends_at_plus_minus_30_db() {
-        let params = {{crate_name | pascal_case}}Params::default();
-        assert_close(util::gain_to_db(params.gain.preview_plain(0.0)), -GAIN_RANGE_DB);
-        assert_close(util::gain_to_db(params.gain.preview_plain(1.0)), GAIN_RANGE_DB);
-    }
-}

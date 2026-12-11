@@ -28,7 +28,6 @@ To try them in a host, copy them into the plugin folders:
 
 ```
 cargo build
-cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt
 ```

@@ -1,0 +1,14 @@
+[package]
+name = "{{project-name}}-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[dependencies]
+{{project-name}}-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+
+[lints]
+workspace = true

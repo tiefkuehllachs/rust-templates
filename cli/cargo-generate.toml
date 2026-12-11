@@ -5,11 +5,3 @@ cargo_generate_version = ">=0.26"
 type = "string"
 prompt = "One line: what is this project?"
 default = "A command line tool."
-
-[placeholders.subcommands]
-type = "bool"
-prompt = "Subcommands (one module per command)?"
-default = true
-
-[conditional.'!subcommands']
-ignore = ["src/commands"]

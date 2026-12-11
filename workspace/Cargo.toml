@@ -1,0 +1,39 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+# Shared by every crate: `version.workspace = true` and so on in their Cargo.toml.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["tiefkuehllachs"]
+description = "{{description}}"
+
+# Versions live here once; crates use `name.workspace = true`.
+[workspace.dependencies]
+{{project-name}}-core = { path = "crates/core" }
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+# Lean eframe: the glow renderer, egui's own fonts, clipboard, screen reader support, and
+# Wayland + X11 so the same code runs on Linux.
+eframe = { version = "0.38", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"

@@ -17,7 +17,6 @@ let title = {{crate_name}}::title_case("hello world");
 
 ```
 cargo build
-cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt
 ```

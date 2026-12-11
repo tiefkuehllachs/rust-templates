@@ -16,11 +16,6 @@ eframe = { version = "0.38", default-features = false, features = [
     "wayland",
     "x11",
 ] }
-{%- if settings %}
-dirs = "7"
-serde = { version = "1", features = ["derive"] }
-toml = "1"
-{%- endif %}
 
 [lints.rust]
 unsafe_code = "forbid"
