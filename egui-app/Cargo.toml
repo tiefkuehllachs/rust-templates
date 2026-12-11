@@ -1,0 +1,36 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+authors = ["tiefkuehllachs"]
+description = "{{description}}"
+
+[dependencies]
+# Lean eframe: the glow renderer, egui's own fonts, clipboard, screen reader support, and
+# Wayland + X11 so the same code runs on Linux.
+eframe = { version = "0.38", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+{%- if settings %}
+dirs = "7"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+{%- endif %}
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"

@@ -21,7 +21,7 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   example commands) and a `Command` enum in `main.rs`; no = one command with a couple of flags.
   Tests in the same files.
   Done when: `python tools/do.py check cli` passes for both values.
-- [ ] **4 - egui-app template.** eframe/egui (current release) in the shape of the conventions: an
+- [x] **4 - egui-app template.** eframe/egui (current release) in the shape of the conventions: an
   `App` struct implementing `eframe::App`, one module per screen with `fn ui(&mut self, ui)`, a top
   panel + central panel, a logic module without egui with tests; release builds without console.
   Option `settings` (bool, default true): yes = `settings.rs` (serde + toml, window size and theme in
@@ -33,8 +33,8 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   `process`).
   Done when: `python tools/do.py check plugin` passes including the bundle, and the `.vst3` and
   `.clap` files exist.
-- [ ] **6 - RustRover.** Find out how RustRover's cargo-generate project wizard handles a Git URL
-  with sub-templates; write the working way into the README (sub-template prompt, or `--subfolder`
+- [x] **6 - RustRover.** Find out how RustRover's cargo-generate project wizard handles a Git URL
+  with sub-templates; write the working way into the README (sub-template prompt, or the template name as an argument
   / one URL per template if the wizard can't choose).
   Done when: the README section describes a way that works, checked with `cargo generate` from the
   local path the same way the wizard calls it.
@@ -42,12 +42,19 @@ config: `.gitignore`, `rustfmt.toml`, `rust-toolchain.toml`, `[lints]` in Cargo.
   Done when: the full check passes.
 - [ ] **8 - Publish.** `gh repo create tiefkuehllachs/rust-templates --public --source . --push`,
   then generate from the GitHub URL once. Needs an explicit yes before running.
-  Done when: `cargo generate tiefkuehllachs/rust-templates --subfolder lib ...` works from GitHub.
+  Done when: `cargo generate tiefkuehllachs/rust-templates lib ...` works from GitHub.
 
 ## Decisions
 
 - 2026-12-11: one repo, sub-templates; public; MIT for the repo, no license in generated projects;
   options only where they change the shape (cli subcommands, egui settings).
+- 2026-12-11: same lints, rustfmt.toml and toolchain file in every template. The plugin ships its
+  Cargo.lock (a fresh resolve against the pinned nih-plug pulls an ab_glyph/owned_ttf_parser pair that
+  does not compile) and allows `semicolon_in_expressions_from_non_local_macros` (raised inside the
+  VST3 export macro). VST3 class id derived from the project name by a generation hook.
+- 2026-12-11: cargo-generate 0.26 takes the template as a positional argument (no `--subfolder`).
+  The RustRover docs say custom templates are added by Git URL; whether the wizard lets you pick a
+  sub-template is not documented, so the README also gives the terminal command.
 
 ## Try it
 
