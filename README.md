@@ -24,24 +24,32 @@ To pick a template directly: `cargo generate tiefkuehllachs/rust-templates cli` 
 
 ### From RustRover
 
+RustRover's wizard runs cargo-generate without asking anything, so it can't choose between
+templates or options. Each template is therefore also mirrored into its own repository with the
+template at its root:
+
+| Template | URL for RustRover |
+|---|---|
+| `cli` | `https://github.com/tiefkuehllachs/rust-template-cli` |
+| `egui-app` | `https://github.com/tiefkuehllachs/rust-template-egui-app` |
+| `plugin` | `https://github.com/tiefkuehllachs/rust-template-plugin` |
+| `lib` | `https://github.com/tiefkuehllachs/rust-template-lib` |
+
 1. File → New → Project (or **New Project** on the Welcome screen), choose **Rust**.
-2. Next to the template list, click **+** (Add Custom Template), enter the URL
-   `https://github.com/tiefkuehllachs/rust-templates` and a name such as `rust-templates`.
-   RustRover offers to install cargo-generate if it is missing.
-3. Pick the new template, choose a folder and create the project. cargo-generate asks which
-   template (`cli`, `egui-app`, `plugin`, `lib`), the description and the template's options.
+2. Next to the template list, click **+** (Add Custom Template), enter one of the URLs above and a
+   name such as `egui-app`. Repeat for the others you want.
+3. Pick the template, choose a folder and create the project. The defaults apply: a generic
+   description (change it in `Cargo.toml` and the README), subcommands on for `cli`, the settings
+   file on for `egui-app`.
 
-If the wizard does not let you choose one of the templates, use RustRover's terminal instead and
-open the new folder as a project:
-
-```
-cargo generate tiefkuehllachs/rust-templates egui-app --name my-app
-```
+For the options, use the terminal: `cargo generate tiefkuehllachs/rust-templates egui-app`.
+The mirrors are updated from this repository; change templates here, not there.
 
 ## Working on the templates
 
-`python tools/do.py check` generates every template with every option into a temp folder and runs
-build, test, clippy and fmt on each.
+`python tools/do.py check` generates every template with every option into a temp folder (without
+prompts, like an IDE) and runs build, test, clippy and fmt on each. `python tools/do.py publish`
+pushes this repository and updates the four mirrors.
 
 ## License
 

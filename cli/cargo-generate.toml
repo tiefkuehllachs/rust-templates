@@ -4,6 +4,7 @@ cargo_generate_version = ">=0.26"
 [placeholders.description]
 type = "string"
 prompt = "One line: what is this project?"
+default = "A command line tool."
 
 [placeholders.subcommands]
 type = "bool"

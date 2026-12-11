@@ -2,6 +2,8 @@
 
     python tools/do.py check [template]   generate every variant into a temp folder, then build,
                                           test, clippy (-D warnings) and fmt --check each one
+    python tools/do.py publish [template]  push main, then mirror each template folder into its own
+                                          repo rust-template-<name> (template at the root)
 """
 
 import os
@@ -47,9 +49,9 @@ def run(command, cwd):
 
 def generate(template, options, into):
     name = "check-" + template
+    # Silent and without a description, like RustRover's wizard: every placeholder needs a default.
     command = ["cargo", "generate", "--path", ROOT, template, "--name", name,
-               "--destination", into, "--silent", "--vcs", "none",
-               "--define", "description=A check build of the " + template + " template."]
+               "--destination", into, "--silent", "--vcs", "none"]
     for key, value in options.items():
         command += ["--define", f"{key}={value}"]
     if not run(command, ROOT):
@@ -88,7 +90,41 @@ def check(arguments):
     return not failed
 
 
-COMMANDS = {"check": check}
+OWNER = "tiefkuehllachs"
+TEMPLATES = ["cli", "egui-app", "plugin", "lib"]
+
+
+def mirror_name(template):
+    """Each template is also its own repo with the template at its root, for IDE wizards."""
+    return "rust-template-" + template
+
+
+def publish(arguments):
+    """Pushes main, then each template folder (git subtree split) to its own mirror repo."""
+    wanted = [t for t in TEMPLATES if not arguments or t in arguments]
+    if not run(["git", "push", "origin", "main"], ROOT):
+        return False
+    for template in wanted:
+        repo = f"{OWNER}/{mirror_name(template)}"
+        print(f"== {repo}")
+        exists = subprocess.run(["gh", "repo", "view", repo], cwd=ROOT,
+                                capture_output=True).returncode == 0
+        if not exists:
+            description = f"cargo-generate template ({template}), mirrored from {OWNER}/rust-templates"
+            if not run(["gh", "repo", "create", repo, "--public", "--description", description], ROOT):
+                return False
+        split = subprocess.run(["git", "subtree", "split", "--prefix", template, "HEAD"],
+                               cwd=ROOT, capture_output=True, text=True)
+        if split.returncode != 0:
+            print(split.stderr)
+            return False
+        commit = split.stdout.strip().splitlines()[-1]
+        if not run(["git", "push", "--force", f"https://github.com/{repo}.git", f"{commit}:refs/heads/main"], ROOT):
+            return False
+    return True
+
+
+COMMANDS = {"check": check, "publish": publish}
 
 
 def main():

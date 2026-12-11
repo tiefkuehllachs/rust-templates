@@ -6,6 +6,7 @@ ignore = ["vst3-id.rhai"]
 [placeholders.description]
 type = "string"
 prompt = "One line: what is this project?"
+default = "An audio plugin."
 
 [hooks]
 pre = ["vst3-id.rhai"]
