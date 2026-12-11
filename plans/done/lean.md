@@ -20,7 +20,7 @@ The templates drop their example tests and options; a new `workspace` template j
 - [x] **6 - Check in Rust.** `tools/do.py` becomes `xtask/` (`cargo xtask check|publish`); the repo has no
   Python.
   Done when: `cargo xtask check` passes for all 5 templates and mirrors; `git ls-files` lists no `.py`.
-- [ ] **7 - Publish.** `cargo xtask publish` (creates `rust-template-workspace`).
+- [x] **7 - Publish.** `cargo xtask publish` (creates `rust-template-workspace`).
   Done when: generating each mirror from GitHub without a terminal gives the full project.
 
 ## Decisions
