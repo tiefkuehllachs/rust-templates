@@ -24,8 +24,8 @@ To pick a template directly: `cargo generate tiefkuehllachs/rust-templates cli` 
 
 ### From RustRover
 
-RustRover's wizard runs cargo-generate without asking anything, so it can't choose between
-templates or options. Each template is therefore also mirrored into its own repository with the
+RustRover's wizard runs cargo-generate without a terminal, so nothing can be asked: no choice of
+template, no options. Each template is therefore also mirrored into its own repository with the
 template at its root:
 
 | Template | URL for RustRover |
